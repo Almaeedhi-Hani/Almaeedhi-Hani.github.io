@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#edf2f3"><meta name="robots" content="noindex,nofollow">
+<title>أعمالي | معرض عدستك</title>
+<meta name="description" content="تجوّل بين اللحظات في معرض تصوير دائري تفاعلي.">
+<link rel="stylesheet" href="assets/gallery.css?v=149">
+</head>
+<body>
+<main class="experience" id="experience">
+  <section class="scene" id="scene" aria-label="معرض أعمال تصوير تفاعلي">
+    <div id="fallback" class="fallback" aria-hidden="true" hidden>
+      <svg class="space" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="presentation">
+        <defs>
+          <linearGradient id="outer" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e2e9ed"/><stop offset=".48" stop-color="#f6f8f7"/><stop offset="1" stop-color="#e2e9ea"/></linearGradient>
+          <linearGradient id="floor" x1="1" x2="0" y1="0" y2="1"><stop stop-color="#bacdcb"/><stop offset="1" stop-color="#dce6e4"/></linearGradient>
+          <pattern id="marble-floor" patternUnits="userSpaceOnUse" width="1000" height="1000"><image href="assets/floors/marble.jpg" width="1000" height="1000" preserveAspectRatio="xMidYMid slice"/></pattern><pattern id="wood-floor" patternUnits="userSpaceOnUse" width="1000" height="1000"><image href="assets/floors/wood-flat.jpg" width="1000" height="1000" preserveAspectRatio="none"/></pattern>
+          <linearGradient id="inner" x1="0" x2="1"><stop stop-color="#fdfefd"/><stop offset=".6" stop-color="#e6edef"/><stop offset="1" stop-color="#fafbf9"/></linearGradient>
+        </defs>
+        <rect width="1000" height="1000" fill="#f2f5f4"/>
+        <path d="M0 135 Q350 345 820 340 L820 610 Q280 583 0 710Z" fill="url(#outer)"/>
+        <path class="floor-surface" d="M0 710 Q340 548 817 608 Q910 716 1000 750 L1000 1000H0Z" fill="url(#floor)"/>
+        <g class="floor-inlays" fill="none" stroke="#789b91" stroke-opacity=".19" stroke-width="1.4">
+          <path d="M0 735 Q380 574 817 625 Q914 735 1000 775"/>
+          <path d="M0 743 Q380 582 817 633 Q914 743 1000 783"/>
+          <path d="M0 900 Q410 689 817 698 Q914 795 1000 854"/>
+          <path d="M0 909 Q410 697 817 706 Q914 803 1000 862"/>
+        </g>
+        <path d="M855 0 Q770 265 797 555 Q835 752 1000 822V0Z" fill="url(#inner)"/>
+      </svg>
+      <div id="fallback-frames"></div>
+    </div>
+    <div id="webgl" class="webgl"></div><div id="loading" class="loading" role="status">جارٍ تهيئة المعرض</div>
+  </section>
+  <header class="top">
+    <a class="brand" href="#" aria-label="عدستك، العودة إلى المعرض"><span class="lens"><i></i></span> عدستك</a>
+    <div class="top-actions"><button id="close-tour" class="browse tour-close" aria-label="إغلاق المعرض">×</button><button id="browse" class="browse" aria-label="عرض جميع الأعمال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+      <button id="floor-select" class="floor-select" aria-expanded="false" aria-controls="floor-menu"><span class="current-swatch"></span><span>الأرضية</span></button>
+      <div id="floor-menu" class="floor-menu" hidden aria-label="اختيار أرضية المعرض">
+        <p>اختر أرضية المعرض</p>
+        <button data-floor-option="marble" aria-pressed="false"><i class="material marble"></i><span>رخام مطفي<small>كريمي بعروق ناعمة</small></span><b>✓</b></button>
+        <button data-floor-option="cement" aria-pressed="true"><i class="material cement"></i><span>إسمنت ناعم<small>نقش طولي ناعم</small></span><b>✓</b></button>
+        <button data-floor-option="wood" aria-pressed="false"><i class="material wood"></i><span>خشب طبيعي<small>بلوط فاتح منحني</small></span><b>✓</b></button>
+      </div>
+    </div>
+  </header>
+  <p class="hint">اسحب يمينًا أو يسارًا للتجوّل<br>اضغط على صورة لمشاهدتها</p>
+  <div class="bottom">
+    <div class="title"><p>لحظات تستحق أن تبقى.</p><h1>أعمالي</h1><button id="all" class="all">استكشف جميع الأعمال</button></div>
+    <div class="nav"><span class="counter" id="counter">01 / 08</span><div class="arrows">
+      <button id="right" aria-label="التجول يمينًا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      <button id="left" aria-label="التجول يسارًا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+    </div></div>
+  </div>
+  <span class="demo" id="gallery-owner">عدستك</span>
+</main>
+<div id="gallery-shade" hidden></div>
+<dialog id="details" role="dialog" aria-modal="true" class="details" aria-label="تفاصيل الصورة" tabindex="-1">
+  <button class="close" data-close="details" aria-label="إغلاق الصورة">×</button>
+  <div class="detail-img"><img id="detail-image" alt=""><video id="detail-video" controls playsinline preload="metadata" hidden></video></div>
+  <div class="detail-text"><p id="detail-category"></p><h2 id="detail-title"></h2><p id="detail-description"></p><div class="detail-nav"><button id="detail-prev">السابق</button><button id="detail-next">التالي</button></div></div>
+  <section class="related"><h3>اكتشف المزيد</h3><div id="related-grid"></div></section>
+</dialog>
+<dialog id="list" role="dialog" aria-modal="true" class="list" aria-label="جميع أعمال التصوير">
+  <button class="close" data-close="list" aria-label="العودة إلى المعرض">×</button>
+  <h2>جميع الأعمال.</h2><p>اختر أي صورة لعرضها بحجم أكبر.</p><div id="grid" class="grid"></div>
+</dialog>
+<noscript>يُرجى تفعيل JavaScript لتشغيل المعرض التفاعلي.</noscript>
+<script type="module" src="assets/gallery.js?v=149"></script>
+</body></html>

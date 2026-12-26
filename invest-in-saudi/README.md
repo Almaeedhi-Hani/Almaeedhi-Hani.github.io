@@ -1,0 +1,2 @@
+# Invest in Saudi — public interactive preview
+Standalone, bilingual Arabic/English demonstration based on the existing project's public visual design (cinematic home hero). No server, storage, APIs, credentials, user data, real contacts, regulatory assurances or business submission are included. Service cards, modal preview, language switch, FAQs, scroll navigation, and sample request interaction are local-only. The private source snapshot is separate.
