@@ -1,6 +1,6 @@
 // Only the already-authorized parent profile can configure this embedded tour.
 const config=await new Promise(resolve=>{const receive=e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='adastak-gallery-init')return;window.removeEventListener('message',receive);resolve(e.data)};window.addEventListener('message',receive);parent.postMessage({type:'adastak-gallery-ready'},location.origin)});
-const rootAssets=new URL('../../../',import.meta.url);const safeMedia=raw=>{try{const u=new URL(raw,location.origin);return u.origin===location.origin&&u.pathname.startsWith(rootAssets.pathname)&&!u.search&&!u.hash&&/\.(jpg|png|webp|mp4|webm)$/i.test(u.pathname)?u.pathname:''}catch{return ''}};
+const safeMedia=raw=>{try{const u=new URL(raw,location.origin);if(u.origin!==location.origin||u.search||u.hash)return '';return /^\/(?:api\/member\/site-editor\/media\/)?portfolio\/\d+\/[a-f0-9]{40}\.(?:jpg|png|webp|mp4|webm)$/i.test(u.pathname)||/^\/adastak\/assets\/[a-zA-Z0-9_/-]+\.(?:jpg|png|webp|mp4|webm)$/i.test(u.pathname)?u.pathname:''}catch{return ''}};
 const works=(Array.isArray(config.items)?config.items:[]).slice(0,40).map((w,i)=>({src:safeMedia(w.src),poster:safeMedia(w.poster),title:String(w.title||'عمل '+(i+1)).slice(0,70),category:w.type==='video'?'فيديو':'أعمال التصوير',type:w.type==='video'?'video':'photo',description:'من معرض أعمال '+String(config.name||'المصور').slice(0,80)})).filter(w=>w.src);
 if(!works.length){document.getElementById('loading').textContent='لم تُضف أعمال للمعرض بعد.';throw new Error('empty gallery')}
 const theme=['mint','white','orange','dark'].includes(config.theme)?config.theme:'mint';
@@ -27,7 +27,7 @@ const floorThemes={marble:{base:floorColors.marble,asset:theme+'-marble.jpg'},ce
 const root=document.documentElement, style=root.style;
 const cssColors={ink:config.colors?.text||palette.label,accent:config.colors?.accent||palette.frame,muted:config.colors?.dim||palette.label,surface:config.colors?.surface||(theme==='dark'?'#292929':'#fffaf4'),bg:config.colors?.bg||palette.bg,line:palette.frame,veil:theme==='dark'?'#19171dcc':theme==='orange'?'#62401fb3':theme==='white'?'#4d4a43a8':'#193d32a8',wall:palette.mobile[0],inlay:floorColors.inlay};
 for(const [k,v] of Object.entries(cssColors))style.setProperty('--'+k,v);
-for(const [k,opt] of Object.entries(floorThemes)){const file=k==='wood'?theme+'-wood-flat.jpg':opt.asset;style.setProperty('--'+k+'-photo','url("'+new URL('floors/'+file,import.meta.url).pathname+'")');}
+for(const [k,opt] of Object.entries(floorThemes)){const file=k==='wood'?theme+'-wood-flat.jpg':opt.asset;style.setProperty('--'+k+'-photo','url("/adastak/assets/gallery/immersive/assets/floors/'+file+'")');}
 $('fallback').querySelector('#floor stop').setAttribute('stop-color',palette.floor);
 $('fallback').querySelector('#floor stop[offset]').setAttribute('stop-color',palette.mobile[3]);
 for(const [id,colors] of [['outer',palette.wall],['inner',palette.mobile]])document.querySelectorAll('#'+id+' stop').forEach((el,i)=>el.setAttribute('stop-color',colors[i]));

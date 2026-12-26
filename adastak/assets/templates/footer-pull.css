@@ -1,0 +1,72 @@
+/* The artwork occupies no page space. Only a gesture past the bottom reveals it. */
+html.adastak-pull-enabled,html.adastak-pull-enabled body{overscroll-behavior-y:none}
+.adastak-pull-scene{
+ --pull-tint:color-mix(in srgb,var(--accent,#b9b4b2) 32%,var(--text,#383638));
+ position:fixed;inset:auto 0 0;z-index:0;
+ height:min(166px,29vh);background:var(--bg);
+ display:flex;align-items:flex-end;justify-content:center;pointer-events:none;
+ overflow:hidden;visibility:hidden;
+}
+.adastak-pull-scene .pull-world{display:block;width:min(100%,620px);height:auto;max-height:100%;overflow:hidden}
+[data-pull-state]>.adastak-pull-scene{visibility:visible}
+[data-pull-state]>.personal-reveal-cover,[data-pull-state]>.personal-signature-footer{
+ transform:translate3d(0,calc(-1 * var(--pull-distance,0px)),0);
+ will-change:transform;
+}
+/* Keep the classic story's rounded yellow edge slightly lower than the
+   signature footer during a pull only. Ramp in the two 8px steps smoothly
+   and return to zero with the same release transition. */
+[data-pull-state][data-personal-template="classic"]>.personal-reveal-cover{
+ --pull-story-drop:min(16px,calc(var(--pull-distance,0px) * .25));
+ transform:translate3d(0,calc(var(--pull-story-drop) - var(--pull-distance,0px)),0);
+}
+[data-pull-state="release"]>.personal-reveal-cover,[data-pull-state="release"]>.personal-signature-footer{
+ transition:transform .43s cubic-bezier(.21,.76,.3,1);
+}
+
+/* The scene is an actual four-frame run cycle, stop, shutter, and pursuit.
+   Every actor uses the same lightweight transparent image atlas. */
+.pull-comedy-stage{position:relative;width:min(100%,620px);height:100%;overflow:hidden;isolation:isolate}
+.pull-set{position:absolute;inset:auto 0 0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.pull-actor{position:absolute;bottom:3px;width:146px;height:146px;transform:translateX(-50%);pointer-events:none}
+.pull-actor:after{content:"";position:absolute;bottom:0;left:18%;right:18%;height:7px;border-radius:50%;background:#17171b;opacity:.14;filter:blur(2px);z-index:-1}
+.pull-sprite{width:100%;height:100%;background-image:url("/adastak/assets/templates/art/event-comedy-atlas.webp?v=109");background-repeat:no-repeat;background-size:400% 300%;background-position:0% 0%}
+.pull-couple{left:75%;bottom:3px;width:156px;height:156px;z-index:1}
+.pull-couple .pull-sprite{background-position:0% 100%}
+.pull-chaser{left:-30%;z-index:2}
+.pull-chaser .pull-sprite{background-position:0% 50%}
+.pull-photographer{left:-20%;z-index:3}
+.pull-flash{position:absolute;left:57%;top:35%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#fff8d9 0%,#fff6db88 25%,transparent 73%);transform:translate(-50%,-50%);opacity:0;z-index:4}
+[data-pull-state] .pull-photographer{animation:pull-photo-path 5s linear infinite}
+[data-pull-state] .pull-photographer .pull-sprite{animation:pull-photo-frames 5s steps(1,end) infinite}
+[data-pull-state] .pull-chaser{animation:pull-chase-path 5s linear infinite}
+[data-pull-state] .pull-chaser .pull-sprite{animation:pull-chase-frames .48s steps(1,end) infinite}
+[data-pull-state] .pull-couple .pull-sprite{animation:pull-couple-reaction 5s steps(1,end) infinite}
+[data-pull-state] .pull-flash{animation:pull-shutter 5s ease-out infinite}
+@keyframes pull-photo-path{0%{left:3%}22%{left:48%}41%{left:48%}70%,100%{left:121%}}
+@keyframes pull-photo-frames{
+ 0%,12%,44%,56%,68%{background-position:0% 0%}
+ 3%,15%,47%,59%{background-position:33.333% 0%}
+ 6%,18%,50%,62%{background-position:66.667% 0%}
+ 9%,21%,53%,65%{background-position:100% 0%}
+ 23%,36%{background-position:66.667% 100%}
+ 37%,43%{background-position:100% 100%}
+ 74%,100%{background-position:0% 0%}
+}
+@keyframes pull-chase-path{0%,32%{left:-20%}45%{left:17%}60%{left:63%}83%,100%{left:124%}}
+@keyframes pull-chase-frames{0%{background-position:0% 50%}25%{background-position:33.333% 50%}50%{background-position:66.667% 50%}75%{background-position:100% 50%}}
+@keyframes pull-couple-reaction{0%,25%,76%,100%{background-position:0% 100%}26%,75%{background-position:33.333% 100%}}
+@keyframes pull-shutter{0%,25%,30%,100%{opacity:0}27%{opacity:.9}}
+.pull-discovery-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:6px;color:var(--dim);font-size:12px;line-height:1.5;opacity:.78;pointer-events:none}
+.pull-discovery-hint svg{animation:pull-hint-camera 4.5s ease-in-out infinite}
+@keyframes pull-hint-camera{0%,70%,100%{transform:translateY(0);opacity:.75}75%{transform:translateY(-2px);opacity:1}80%{transform:translateY(0);opacity:.9}}
+@media(max-width:767px){.pull-actor{width:118px;height:118px;bottom:3px}.pull-couple{width:126px;height:126px}.pull-flash{top:35%;left:58%}.pull-discovery-hint{bottom:8px}}
+@media(max-width:360px){.pull-actor{width:105px;height:105px}.pull-couple{width:116px;height:116px}}
+@media(prefers-reduced-motion:reduce){[data-pull-state] .pull-comedy-stage *,.pull-discovery-hint svg{animation:none!important}.pull-photographer{left:42%}.pull-photographer .pull-sprite{background-position:66.667% 100%}.pull-chaser{left:14%}.pull-chaser .pull-sprite{background-position:0% 50%}}
+
+/* Keep exactly one approved scene visible; neither adds layout height. */
+.adastak-pull-scene .footer-wedding-canvas{display:none}
+.adastak-pull-scene[data-approved-scene="wedding"] .feature-stage{display:none}
+.adastak-pull-scene[data-approved-scene="wedding"] .footer-wedding-canvas{
+ display:block;width:min(100%,620px);height:100%;object-fit:contain;object-position:center bottom;
+}

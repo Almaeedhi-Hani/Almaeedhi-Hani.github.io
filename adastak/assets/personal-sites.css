@@ -1,0 +1,46 @@
+/* Personal site layout shares the homepage's profile, theme, sizing and spacing. */
+.personal-site-flow #personal-top,
+.personal-site-flow #personal-portfolio,
+.personal-site-flow #personal-packages,
+.personal-site-flow #personal-request { scroll-margin-top: 90px; min-width: 0; }
+.personal-site-flow .profile-example-content { width: 100%; }
+.personal-powered-by { color: var(--dim); text-decoration: none; }
+@media(max-width: 760px) {
+  .personal-site-flow #personal-top { margin-inline: 4px; }
+  .adastak-header:has(+ main .personal-site-flow) .adastak-wordmark { font-size: 18px; }
+}
+
+/* Compact, clearly labelled demonstration switch, in the shared header. */
+.personal-template-toggle{
+  flex:0 0 auto; white-space:nowrap; font-size:13px; font-weight:650;
+  min-height:34px; padding:5px 11px; border:1px solid var(--border);
+  border-radius:999px; color:var(--text); background:var(--surface);
+}
+.personal-site-flow #personal-profile{min-width:0;scroll-margin-top:90px;}
+.personal-site-flow #personal-top{margin:0}
+.personal-site-flow>.photo-story{margin-block-start:calc(var(--lower-section-gap) - var(--home-section-gap))}
+[data-personal-template] .adastak-header-side{gap:12px}
+@media(max-width:760px){
+ [data-personal-template] .adastak-header .adastak-header-inner{gap:9px;padding-inline:12px}
+ [data-personal-template] .adastak-header-side{gap:8px}
+ [data-personal-template] .adastak-header .adastak-theme-dots{gap:4px}
+ [data-personal-template] .adastak-header .adastak-wordmark{font-size:17px}
+ [data-personal-template] .personal-template-toggle{font-size:12px;padding-inline:8px;min-height:31px}
+ [data-personal-template] .adastak-header .adastak-brand::before{width:20px;height:20px;flex-basis:20px}
+}
+@media(max-width:350px){
+ [data-personal-template] .adastak-header .adastak-wordmark{font-size:15px}
+ [data-personal-template] .adastak-header .adastak-brand::before{display:none}
+}
+
+/* Select a package in place rather than expanding the compact booking form. */
+.profile-package-choice{
+  width:100%;text-align:start;border:2px solid transparent;cursor:pointer;color:var(--text);
+  transition:border-color .16s,background-color .16s;
+}
+.profile-package-choice[aria-pressed="true"]{
+ border-color:var(--text,#23201b);background:color-mix(in srgb,var(--accent) 22%,var(--surface-soft));
+}
+.profile-package-price{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.profile-package-check{display:inline-grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:2px solid var(--text,#23201b);color:var(--surface,#fff);font-size:14px;line-height:1;font-weight:800;background:transparent}
+.profile-package-choice[aria-pressed="true"] .profile-package-check{background:var(--text,#23201b);border-color:var(--text,#23201b);color:var(--surface,#fff)}

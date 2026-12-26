@@ -1,0 +1,88 @@
+/* Shared typographic scale; dimensions based on Caddy's responsive landing-page rules. */
+:root{
+  --type-family:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --type-display:64px;--type-display-leading:1.3;
+  --type-heading:36px;--type-heading-leading:1.3;
+  --type-subheading:24px;--type-subheading-leading:1.3;
+  --type-body:16px;--type-body-leading:24px;
+  --type-intro:18px;--type-intro-leading:26px;
+  --type-secondary:14px;--type-secondary-leading:20px;
+  --type-caption:12px;--type-caption-leading:18px;
+}
+body,button,input,select,textarea{font-family:var(--type-family)}
+/* The introductory phone and sticky story retain their geometry and interactions. */
+.adastak-opening .opening-head h1,#photoStory .story-copy h2{font-size:var(--type-display);line-height:var(--type-display-leading)}
+.adastak-opening .opening-head p,#photoStory .story-copy p{font-size:var(--type-intro);line-height:var(--type-intro-leading)}
+/* Unify public section hierarchy independently from dashboard controls and image art. */
+.adastak-home-flow{--home-title-gap:32px;--home-card-gap:32px;--lower-section-gap:88px;--inner-card-padding:32px}
+.adastak-home-flow>#exampleProfile,.adastak-home-flow>.how-carousel-section,.adastak-home-flow>.home-final-cta{margin-block-start:calc(var(--lower-section-gap) - var(--home-section-gap));min-width:0}
+[data-generated-space-root] main .adastak-home-flow #exampleProfile>.profile-example-title,
+[data-generated-space-root] main .adastak-home-flow>.how-carousel-section>h2,
+[data-generated-space-root] main .adastak-home-flow>.home-final-cta>h2,
+[data-generated-space-root] main .adastak-home-flow>.adastak-finder h2{
+ font-size:var(--type-heading)!important;line-height:var(--type-heading-leading);letter-spacing:0
+}
+.adastak-home-flow .profile-example-title{margin-bottom:var(--home-title-gap)}
+.adastak-home-flow .profile-example-content,.adastak-home-flow .profile-media-galleries{gap:var(--home-card-gap)}
+.adastak-home-flow .profile-media-heading{margin-bottom:24px}
+.adastak-home-flow .profile-media-track{gap:20px}
+.adastak-home-flow .profile-summary-card,.adastak-home-flow .profile-packages-card,.adastak-home-flow .profile-request-card{padding:var(--inner-card-padding)}
+.adastak-home-flow .directory-name h3,
+.adastak-home-flow .profile-media-heading h2,
+.adastak-home-flow .profile-packages-card>h2,
+.adastak-home-flow .profile-request-card>h2,
+.adastak-home-flow .how-carousel-card h3{
+ font-size:var(--type-subheading);line-height:var(--type-subheading-leading);letter-spacing:0
+}
+.adastak-home-flow .directory-card-headline,
+.adastak-home-flow .profile-bio-copy,
+.adastak-home-flow .profile-packages-card>p,
+.adastak-home-flow .profile-request-card>p:not(.text-xs),
+.adastak-home-flow .how-carousel-card p,
+.adastak-home-flow .home-final-cta>p,
+.adastak-home-flow .adastak-finder .adastak-create-site>p{
+ font-size:var(--type-body);line-height:var(--type-body-leading)
+}
+.adastak-home-flow .directory-card-headline{margin:12px 0 24px}
+.adastak-home-flow .profile-summary-bio{margin-top:24px;gap:12px}
+.adastak-home-flow .profile-bio-coverage,
+.adastak-home-flow .directory-rating,
+.adastak-home-flow .profile-request-field label,
+.adastak-home-flow .profile-packages-card .text-sm,
+.adastak-home-flow .profile-request-card .text-sm{font-size:var(--type-secondary);line-height:var(--type-secondary-leading)}
+.adastak-home-flow .directory-name>span,.adastak-home-flow .directory-metrics dt,.adastak-home-flow .profile-request-card>.text-xs{font-size:var(--type-caption);line-height:var(--type-caption-leading)}
+.adastak-home-flow .directory-metrics{padding-block:12px;column-gap:4px}
+.adastak-home-flow .directory-metrics dd:not(.directory-response-value){font-size:var(--type-body)}
+.adastak-home-flow .profile-contact-float{margin-top:24px;padding-top:20px}
+.adastak-home-flow .profile-request-actions{margin-top:24px;padding-top:0}
+.adastak-home-flow .profile-packages-card>h2,.adastak-home-flow .profile-request-card>h2{margin-bottom:12px}
+.adastak-home-flow .profile-request-fields{margin-top:24px;gap:20px}
+.adastak-home-flow .profile-request-field{gap:8px}
+.adastak-home-flow .profile-request-card .profile-request-pair{gap:12px}
+.adastak-home-flow .how-carousel-track{margin-top:32px;gap:20px}
+.adastak-home-flow .how-carousel-card>section>div:last-child{padding:24px}
+.adastak-home-flow .how-carousel-card h3{margin:0 0 12px}
+.adastak-home-flow .how-carousel-card p{margin:0}
+.adastak-home-flow .how-carousel-dots{margin-top:28px;gap:10px}
+.adastak-home-flow .home-final-cta{padding:56px 24px;margin-bottom:32px;text-align:center}
+.adastak-home-flow .home-final-cta>p{margin-top:16px}
+@media(max-width:899px){
+ :root{--type-display:40px;--type-display-leading:44px;--type-heading:30px;--type-heading-leading:36px;--type-subheading:20px;--type-subheading-leading:29px}
+ .adastak-home-flow{--lower-section-gap:64px;--home-card-gap:48px;--home-title-gap:32px;--inner-card-padding:20px}
+ .adastak-home-flow .profile-details-grid{gap:48px}
+ .adastak-home-flow .profile-media-heading{margin-bottom:24px}
+ .adastak-home-flow .home-final-cta{padding:40px 20px;margin-bottom:24px}
+}
+@media(max-width:760px){
+ .adastak-home-flow>#exampleProfile,.adastak-home-flow>.how-carousel-section,.adastak-home-flow>.home-final-cta{margin-inline:4px}
+ .adastak-home-flow .directory-metrics dt{font-size:clamp(10px,2.8vw,12px);overflow-wrap:anywhere}
+ .adastak-home-flow .profile-summary-card .directory-name{gap:12px}
+ .adastak-home-flow .profile-request-card .profile-request-pair{gap:12px}
+}
+@media(max-width:365px),(max-height:620px) and (max-width:899px){
+ .adastak-opening .opening-head h1,#photoStory .story-copy h2{font-size:32px;line-height:36px}
+ .adastak-opening .opening-head p,#photoStory .story-copy p{font-size:16px;line-height:22px}
+}
+
+/* Maintain the same section rhythm after moving the portfolio ahead of the story. */
+.adastak-home-flow>#exampleProfile+.photo-story{margin-block-start:calc(var(--lower-section-gap) - var(--home-section-gap))}

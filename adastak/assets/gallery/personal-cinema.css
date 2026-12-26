@@ -1,0 +1,233 @@
+/* The approved gallery-cinema v123 design, scoped to a personal-site section.
+   Reuse the host palette and font; never override the page/header theme. */
+.adastak-cinema{
+  --pc-paper:var(--bg,#f4f2ed);
+  --pc-ink:var(--text,#292925);
+  --pc-sub:var(--dim,#736f66);
+  --pc-line:var(--border,#d9d5cd);
+  --pc-surface:var(--surface-soft,#e7e3da);
+  --pc-accent:var(--accent,#a8a29a);
+  --pc-edge:clamp(0px,1.5vw,16px);
+  --pc-gap:clamp(12px,2vw,26px);
+  --pc-spread:min(82%,1160px);
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  color:var(--pc-ink);font-family:var(--type-family,"IBM Plex Sans Arabic",system-ui,sans-serif);
+}
+.adastak-cinema *{box-sizing:border-box}
+.adastak-cinema [hidden]{display:none!important}
+.adastak-cinema button,.adastak-cinema .pc-track{font:inherit;color:inherit}
+.adastak-cinema button:focus-visible,.adastak-cinema .pc-track:focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}
+.adastak-cinema .pc-intro{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
+  padding:clamp(24px,5vw,62px) var(--pc-edge) clamp(26px,3.5vw,42px);
+}
+.adastak-cinema .pc-overline{font-size:14px;font-weight:500;color:var(--pc-sub);margin-bottom:16px}
+.adastak-cinema .pc-overline span{margin-inline:8px}
+.adastak-cinema .pc-intro h2{
+  font-size:clamp(45px,7.8vw,104px)!important;letter-spacing:-.052em;font-weight:600;
+  line-height:1.07!important;margin:0!important;color:var(--pc-ink);
+}
+.adastak-cinema .pc-intro h2 span{color:inherit}
+.adastak-cinema .pc-intro p{font-size:clamp(16px,2vw,23px);color:var(--pc-sub);margin:0 0 5px;max-width:320px;line-height:1.6}
+.adastak-cinema .pc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 var(--pc-edge) 24px;min-width:0}
+.adastak-cinema .pc-tabs{display:flex;gap:5px;padding:5px;background:var(--pc-surface);border-radius:100px;flex:0 0 auto}
+.adastak-cinema .pc-tabs button{
+  border:0;min-width:86px;min-height:39px;padding:9px 17px;background:transparent;
+  border-radius:100px;font-size:14px;font-weight:500;box-shadow:none;
+}
+.adastak-cinema .pc-tabs button[aria-selected=true]{background:var(--pc-paper);box-shadow:0 1px 4px #0001}
+.adastak-cinema .pc-tabs button span{font-size:12px;color:var(--pc-sub);margin-inline-start:4px}
+.adastak-cinema .pc-gesture,.adastak-cinema .pc-count-label{font-size:14px;color:var(--pc-sub);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.adastak-cinema .pc-gesture svg{width:22px;height:22px;flex:0 0 auto}
+.adastak-cinema .pc-panel{max-width:100%;min-width:0}
+.adastak-cinema .pc-track{
+  position:relative;display:flex;gap:var(--pc-gap);width:100%;max-width:100%;min-width:0;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pc-edge);
+  padding:0 var(--pc-edge);scrollbar-width:none;-ms-overflow-style:none;
+  overscroll-behavior-inline:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;
+  direction:rtl;cursor:grab;-webkit-tap-highlight-color:transparent;
+}
+.adastak-cinema .pc-track::-webkit-scrollbar{display:none}
+.adastak-cinema .pc-track:not(.pc-track--single)::after{
+  /* Enough scroll travel to align the last spread with its right edge. */
+  content:"";flex:0 0 max(0px,calc(100% - var(--pc-spread) - var(--pc-gap)));pointer-events:none;
+}
+.adastak-cinema .pc-track--dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.adastak-cinema .pc-track--dragging .pc-tile{cursor:grabbing}
+.adastak-cinema .pc-spread{
+  flex:0 0 var(--pc-spread);display:grid;gap:clamp(7px,1.25vw,18px);
+  height:clamp(300px,48vw,590px);scroll-snap-align:start;scroll-snap-stop:normal;
+  grid-template-rows:repeat(2,minmax(0,1fr));min-width:0;max-width:100%;
+}
+.adastak-cinema .pc-track--single{cursor:default}
+.adastak-cinema .pc-track--single .pc-spread{flex-basis:100%}
+.adastak-cinema .pc-spread--trio{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+.adastak-cinema .pc-spread--trio .pc-tile--hero{grid-row:1 / span 2;grid-column:1}
+.adastak-cinema .pc-spread--trio .pc-tile--detail{grid-column:2}
+.adastak-cinema .pc-spread--trio.pc-spread--reverse{grid-template-columns:minmax(0,1fr) minmax(0,1.85fr)}
+.adastak-cinema .pc-spread--trio.pc-spread--reverse .pc-tile--hero{grid-column:2}
+.adastak-cinema .pc-spread--trio.pc-spread--reverse .pc-tile--detail{grid-column:1}
+.adastak-cinema .pc-spread--pair{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.adastak-cinema .pc-spread--pair .pc-tile{grid-row:1 / span 2}
+.adastak-cinema .pc-spread--pair .pc-tile--portrait{margin-block:clamp(18px,4vw,55px);height:calc(100% - clamp(36px,8vw,110px))}
+.adastak-cinema .pc-spread--solo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.adastak-cinema .pc-tile{
+  position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;
+  overflow:hidden;padding:0;margin:0;background:var(--pc-surface,#c9c4bb);
+  border:0;border-radius:14px;isolation:isolate;cursor:zoom-in;box-shadow:none;
+}
+.adastak-cinema .pc-tile img,.adastak-cinema .pc-tile video{
+  width:100%;height:100%;max-width:100%;display:block;object-fit:cover;
+  transition:transform .55s cubic-bezier(.2,.65,.3,1);pointer-events:none;user-select:none;
+}
+.adastak-cinema .pc-tile--hero :is(img,video){object-position:42% 50%}
+.adastak-cinema .pc-tile--detail:nth-child(2) :is(img,video){object-position:center 45%}
+.adastak-cinema .pc-tile--wide :is(img,video){object-position:64% center}
+@media(hover:hover){.adastak-cinema .pc-tile:hover :is(img,video){transform:scale(1.045)}}
+.adastak-cinema .pc-tile:focus-visible{outline:2px solid var(--pc-accent);outline-offset:-3px}
+.adastak-cinema .pc-tile-expand{
+  position:absolute;bottom:13px;left:13px;display:grid;place-items:center;
+  width:35px;height:35px;background:#25252270;backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border:0;border-radius:50%;color:white;
+  pointer-events:none;transition:background .2s;
+}
+.adastak-cinema .pc-tile-expand svg{width:21px;height:21px}
+.adastak-cinema .pc-tile:hover .pc-tile-expand{background:#252522bd}
+.adastak-cinema .pc-tile-play{width:48px;height:48px;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);background:#252522aa}
+.adastak-cinema .pc-tile-play svg{width:24px;height:24px;fill:currentColor}
+.adastak-cinema .pc-bottom{
+  display:flex;align-items:center;gap:14px;justify-content:space-between;
+  margin:18px var(--pc-edge) 0;min-width:0;
+}
+.adastak-cinema .pc-progress{display:flex;gap:6px;align-items:center;flex:1 1 100px;max-width:180px;min-width:32px}
+.adastak-cinema .pc-progress button{border:0;border-radius:6px;position:relative;background:transparent;height:44px;min-height:44px;flex:1;min-width:3px;padding:0;cursor:pointer;box-shadow:none}
+.adastak-cinema .pc-progress button::after{content:"";position:absolute;inset:calc(50% - 3px) 0 auto;height:6px;border-radius:6px;background:var(--pc-line)}
+.adastak-cinema .pc-progress button[aria-current=true]{flex:1.6}
+.adastak-cinema .pc-progress button[aria-current=true]::after{background:var(--pc-ink)}
+.adastak-cinema .pc-counter{font-size:13px;color:var(--pc-sub);letter-spacing:.06em;white-space:nowrap;flex:0 0 auto}
+.adastak-cinema .pc-all{
+  margin-inline-start:auto;border:0;border-radius:0;background:transparent;box-shadow:none;
+  font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;
+  padding:5px 0;min-height:44px;line-height:1.4;white-space:nowrap;cursor:pointer;
+}
+.adastak-cinema .pc-all svg{width:22px;height:22px;flex:0 0 auto}
+.adastak-cinema .pc-empty{
+  margin:0 var(--pc-edge);padding:60px 20px;text-align:center;min-height:260px;
+  display:grid;place-content:center;justify-items:center;background:var(--pc-surface);
+  border-radius:18px;color:var(--pc-sub);
+}
+.adastak-cinema .pc-empty svg{width:56px;height:56px}
+.adastak-cinema .pc-empty h3{color:var(--pc-ink);margin:15px 0 3px;font-size:24px}
+.adastak-cinema .pc-empty p{margin:0;max-width:420px;line-height:1.6}
+
+/* Full viewport lightbox, not the page's general dialog styles.
+   The two navigation icons are physical left/right, without outlines or rings. */
+.adastak-cinema .pc-dialog{
+  position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:100%;max-height:100%;
+  margin:0;padding:0;border:0;border-radius:0;background:#151513;color:#fff;
+  overflow:hidden;box-shadow:none;z-index:1000;box-sizing:border-box;
+}
+.adastak-cinema .pc-dialog:not([open]){display:none!important}
+.adastak-cinema .pc-dialog[open]{display:flex;flex-direction:column}
+.adastak-cinema .pc-dialog::backdrop{background:#151513}
+body:has(.pc-dialog[open]){overflow:hidden;overscroll-behavior:none}
+.adastak-cinema .pc-viewer-bar{
+  position:absolute;inset:max(16px,env(safe-area-inset-top,0px)) 22px auto;display:flex;
+  align-items:center;justify-content:space-between;z-index:2;gap:12px;
+}
+.adastak-cinema .pc-viewer-bar>div{
+  display:flex;align-items:center;gap:14px;color:#fff;min-width:0;flex-wrap:wrap;
+}
+.adastak-cinema .pc-viewer-bar small{opacity:.65;font-size:13px;flex:0 0 auto}
+.adastak-cinema .pc-viewer-close,.adastak-cinema .pc-viewer-nav{
+  display:grid;place-items:center;width:44px;height:44px;min-height:44px;min-width:0;
+  flex:0 0 44px;padding:0;border:0;background:transparent;border-radius:0;box-shadow:none;
+  color:#fff;opacity:.82;line-height:1;cursor:pointer;
+}
+.adastak-cinema .pc-viewer-close:hover,.adastak-cinema .pc-viewer-nav:hover{opacity:1;background:transparent}
+.adastak-cinema .pc-viewer-close svg,.adastak-cinema .pc-viewer-nav svg{width:22px;height:22px;display:block}
+.adastak-cinema .pc-viewer-close:focus-visible,.adastak-cinema .pc-viewer-nav:focus-visible{outline:none!important;box-shadow:none!important}
+.adastak-cinema .pc-viewer-stage{
+  direction:ltr;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;
+  align-items:center;gap:8px;padding:max(76px,calc(env(safe-area-inset-top,0px) + 60px)) 18px max(93px,calc(env(safe-area-inset-bottom,0px) + 77px));
+  flex:1;min-height:0;min-width:0;overflow:hidden;touch-action:pan-y;
+}
+.adastak-cinema .pc-viewer-next{grid-column:1;grid-row:1;justify-self:center}
+.adastak-cinema .pc-viewer-prev{grid-column:3;grid-row:1;justify-self:center}
+.adastak-cinema .pc-viewer-media{
+  grid-column:2;grid-row:1;display:grid;place-items:center;min-width:0;min-height:0;
+  width:100%;height:100%;overflow:hidden;touch-action:pan-y;
+}
+.adastak-cinema .pc-viewer-media img,.adastak-cinema .pc-viewer-media video{
+  max-height:100%;max-width:100%;width:100%;height:100%;object-fit:contain;display:block;
+}
+.adastak-cinema .pc-viewer-media video{touch-action:auto}
+.adastak-cinema .pc-thumbnails{
+  position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));inset-inline:20px;display:flex;
+  justify-content:safe center;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:none;
+  scroll-snap-type:x proximity;touch-action:pan-x pan-y;overscroll-behavior-inline:contain;
+}
+.adastak-cinema .pc-thumbnails::-webkit-scrollbar{display:none}
+.adastak-cinema .pc-thumbnails button{
+  width:62px;height:51px;min-height:0;border-radius:6px;padding:0;overflow:hidden;
+  opacity:.5;border:2px solid transparent;background:#222;flex:0 0 auto;scroll-snap-align:center;box-shadow:none;
+}
+.adastak-cinema .pc-thumbnails button[aria-current=true]{opacity:1;border-color:#fff}
+.adastak-cinema .pc-thumbnails img{height:100%;width:100%;object-fit:cover;display:block}
+.adastak-cinema .pc-video-thumb{display:flex;align-items:center;justify-content:center;gap:3px;color:#fff;font-size:12px;height:100%}
+.adastak-cinema .pc-video-thumb svg{width:17px;height:17px}
+
+/* Preserve the approved mobile proportions inside the profile's own edges,
+   instead of using a child 100vw that widens the document. */
+@media(max-width:767px){
+  .adastak-cinema{--pc-edge:0px;--pc-gap:12px;--pc-spread:calc(100% - 25px)}
+  .adastak-cinema .pc-intro{display:block;padding-top:36px;padding-bottom:28px}
+  .adastak-cinema .pc-overline{margin-bottom:12px;font-size:13px}
+  .adastak-cinema .pc-intro h2{font-size:clamp(40px,11vw,68px)!important;line-height:1.12!important}
+  .adastak-cinema .pc-intro p{font-size:16px;margin-top:14px}
+  .adastak-cinema .pc-top{margin-bottom:18px;gap:6px}
+  .adastak-cinema .pc-tabs button{min-width:66px;padding:7px 10px;font-size:13px}
+  .adastak-cinema .pc-gesture{font-size:11px;gap:4px;min-width:0;white-space:normal;text-align:end}
+  .adastak-cinema .pc-gesture svg{width:18px;height:18px}
+  .adastak-cinema .pc-spread{height:clamp(310px,92vw,430px)}
+  .adastak-cinema .pc-spread--trio{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+  .adastak-cinema .pc-spread--trio.pc-spread--reverse{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .adastak-cinema .pc-tile{border-radius:9px}
+  .adastak-cinema .pc-tile--hero :is(img,video){object-position:38% 50%}
+  .adastak-cinema .pc-tile-expand{bottom:8px;left:8px;width:27px;height:27px}
+  .adastak-cinema .pc-tile-expand svg{width:17px;height:17px}
+  .adastak-cinema .pc-tile-play{width:40px;height:40px;left:50%;bottom:auto}
+  .adastak-cinema .pc-tile-play svg{width:20px;height:20px}
+  .adastak-cinema .pc-bottom{margin-top:12px;gap:8px;flex-wrap:wrap}
+  .adastak-cinema .pc-progress{max-width:90px}
+  .adastak-cinema .pc-counter,.adastak-cinema .pc-all{font-size:12px}
+  .adastak-cinema .pc-all{gap:5px;white-space:normal;text-align:end}
+  .adastak-cinema .pc-all svg{width:18px;height:18px}
+  .adastak-cinema .pc-empty{min-height:230px;padding:42px 18px}
+  .adastak-cinema .pc-viewer-stage{grid-template-columns:35px minmax(0,1fr) 35px;padding-inline:4px;gap:3px}
+  .adastak-cinema .pc-viewer-nav{width:35px;height:44px}
+  .adastak-cinema .pc-viewer-close svg,.adastak-cinema .pc-viewer-nav svg{width:20px;height:20px}
+  .adastak-cinema .pc-viewer-bar{inset:max(12px,env(safe-area-inset-top,0px)) 14px auto}
+  .adastak-cinema .pc-thumbnails button{width:49px;height:43px}
+}
+@media(max-width:350px){
+  .adastak-cinema .pc-top{flex-wrap:wrap}
+  .adastak-cinema .pc-intro h2{font-size:39px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .adastak-cinema .pc-tile :is(img,video),.adastak-cinema .pc-tile-expand{transition:none}
+}
+
+/* The native dialog auto-focuses its close control on iOS. Keep the actual
+   hit area, but never paint a rectangle/circle, even when focused or tapped. */
+.adastak-cinema .pc-dialog :is(.pc-viewer-close,.pc-viewer-nav),
+.adastak-cinema .pc-dialog :is(.pc-viewer-close,.pc-viewer-nav):is(:focus,:focus-visible,:active,:hover){
+ border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;
+ border-radius:0!important;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;
+}
+.adastak-cinema .pc-dialog .pc-viewer-close{color:rgba(255,255,255,.55)!important;opacity:1!important}
+.adastak-cinema .pc-dialog .pc-viewer-close svg{stroke-width:1.15;transition:transform .15s}
+.adastak-cinema .pc-dialog :is(.pc-viewer-close,.pc-viewer-nav):focus-visible svg{transform:scale(1.08)}
+
+/* Compact progress bars when an actual portfolio contains many images. */
+@media(max-width:760px){.adastak-cinema .pc-progress:has(button:nth-child(8)){gap:2px}.adastak-cinema .pc-progress:has(button:nth-child(8)) button{min-width:2px}}

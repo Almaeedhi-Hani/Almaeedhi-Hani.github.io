@@ -1,0 +1,5 @@
+.adastak-immersive-launch{position:fixed;z-index:54;bottom:calc(22px + env(safe-area-inset-bottom));right:20px;padding:11px 16px;display:flex;align-items:center;gap:9px;border:1px solid color-mix(in srgb,var(--accent-strong,#356842) 24%,transparent);border-radius:999px;background:var(--accent-strong,#356842);color:#fff;box-shadow:0 6px 24px #1c252d30;white-space:nowrap;font:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.adastak-immersive-launch:hover{transform:translateY(-2px)}.adastak-immersive-launch:focus-visible{outline:2px solid var(--accent,#b5d5bd);outline-offset:3px}
+.adastak-immersive-overlay{box-sizing:border-box;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#edf3eb;overflow:hidden;z-index:10000}
+.adastak-immersive-overlay::backdrop{background:#edf3eb}.adastak-immersive-overlay iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:600px){.adastak-immersive-launch{right:15px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:12px;padding:10px 13px}}

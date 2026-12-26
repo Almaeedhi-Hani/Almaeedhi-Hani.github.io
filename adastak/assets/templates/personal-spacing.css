@@ -1,0 +1,81 @@
+/* One rhythm for all adjacent sections in the photographer's personal site.
+   Use layout gaps rather than additive margins; preserve the approved hero,
+   sticky story travel, closing yellow edge, and hidden footer scenes. */
+[data-personal-template] .personal-site-flow,
+.personal-site-flow {
+  --personal-section-gap:64px;
+  --personal-heading-gap:24px;
+  --personal-card-pad:32px;
+  --personal-inner-gap:16px;
+  --home-section-gap:var(--personal-section-gap);
+  --lower-section-gap:var(--personal-section-gap);
+  --home-card-gap:var(--personal-section-gap);
+  --home-title-gap:var(--personal-heading-gap);
+  --inner-card-padding:var(--personal-card-pad);
+  gap:var(--personal-section-gap);
+}
+[data-personal-template] .personal-site-flow>#personal-top,
+[data-personal-template] .personal-site-flow>#personal-profile,
+[data-personal-template] .personal-site-flow>#photoStory {
+  margin-block-start:0;
+}
+[data-personal-template] .personal-site-flow .profile-example-content,
+[data-personal-template] .personal-site-flow .profile-media-galleries,
+[data-personal-template] .personal-site-flow .profile-package-column {
+  gap:var(--personal-section-gap);
+}
+[data-personal-template] .personal-site-flow .profile-details-grid{column-gap:32px;row-gap:var(--personal-section-gap)}
+[data-personal-template] .personal-site-flow .profile-media-heading{margin-block:0 var(--personal-heading-gap)}
+[data-personal-template] .personal-site-flow .profile-summary-card,
+[data-personal-template] .personal-site-flow .profile-packages-card,
+[data-personal-template] .personal-site-flow .profile-request-card{padding:var(--personal-card-pad)}
+[data-personal-template] .personal-site-flow .profile-summary-card .directory-card-heading{gap:var(--personal-inner-gap)}
+[data-personal-template] .personal-site-flow .directory-card-headline{margin-block:12px 24px}
+[data-personal-template] .personal-site-flow .profile-summary-card .directory-metrics{margin:0}
+[data-personal-template] .personal-site-flow .profile-summary-bio{margin-top:24px;gap:12px}
+[data-personal-template] .personal-site-flow .profile-contact-float{margin-top:24px;padding-top:20px}
+[data-personal-template] .personal-site-flow .profile-request-actions{margin-top:24px;padding-top:0}
+[data-personal-template] .personal-site-flow .profile-request-fields{margin-top:24px;gap:var(--personal-inner-gap)}
+[data-personal-template] .personal-site-flow .profile-request-field{gap:8px}
+[data-personal-template] .personal-site-flow .profile-request-pair{gap:12px}
+[data-personal-template] .personal-site-flow .profile-packages-card>h2,
+[data-personal-template] .personal-site-flow .profile-request-card>h2{margin-block:0 12px}
+[data-personal-template] .personal-site-flow .profile-packages-card>p:not(.text-xs),
+[data-personal-template] .personal-site-flow .profile-request-card>p:not(.text-xs){margin-top:0}
+@media(max-width:899px){
+ [data-personal-template] .personal-site-flow,.personal-site-flow{
+   --personal-section-gap:48px;--personal-heading-gap:24px;--personal-card-pad:20px;--personal-inner-gap:16px;
+ }
+ [data-personal-template] .personal-site-flow .profile-details-grid{gap:var(--personal-section-gap)}
+}
+
+/* On the approved classic phone opening, the owner requested a visibly larger
+   gap before the profile card (roughly 128 CSS px at iPhone width). */
+@media(max-width:899px){
+ [data-personal-template="classic"] .personal-site-flow>#personal-top+#personal-profile{
+   margin-block-start:80px;
+ }
+}
+
+/* Pyramid rhythm for marketing copy: deliberate short-to-long Arabic lines.
+   Form labels, factual profile data, controls and gallery navigation stay aligned. */
+.personal-site-flow .pyramid-headline,.personal-site-flow .pyramid-line{text-align:center}
+.personal-site-flow .pyramid-headline>span,.personal-site-flow .pyramid-line{display:block;text-wrap:balance}
+.personal-site-flow .opening-head .pyramid-headline{font-size:clamp(28px,4.25vw,58px);line-height:1.25;letter-spacing:normal}
+.personal-site-flow .opening-head .pyramid-headline>span{margin:0 auto;max-width:100%}
+.personal-site-flow .opening-head .pyramid-line{margin:auto}
+.personal-site-flow .profile-packages-card>h2,.personal-site-flow .profile-request-card>h2,
+.personal-site-flow .profile-packages-card>p:not(.text-xs),.personal-site-flow .profile-request-card>p:not(.text-xs){text-align:center}
+.personal-site-flow #photoStory .story-copy{align-items:center;text-align:center}
+.personal-site-flow #photoStory .story-copy h2,.personal-site-flow #photoStory .story-copy p{text-wrap:balance}
+@media(min-width:761px){.personal-site-flow .opening-head .pyramid-headline{font-size:clamp(40px,4.25vw,58px)}}
+@media(max-width:760px){.personal-site-flow .opening-head .pyramid-headline{font-size:clamp(25px,7.8vw,38px)}}
+
+/* Long owner-supplied names must not hide the mobile menu or palette. */
+[data-personal-template] .adastak-header .adastak-brand{min-width:0;flex:0 1 auto;overflow:hidden}
+[data-personal-template] .adastak-header .adastak-wordmark{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-personal-template] .adastak-header .adastak-header-side{flex-shrink:0}
+.profile-demo-link{display:block;max-width:max-content;margin:0 auto 20px;color:var(--accent-strong);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){[data-personal-template] .adastak-header .adastak-brand{max-width:calc(100% - 172px)}}
+
+[data-personal-template] .personal-site-flow .profile-summary-card .profile-summary-bio + .directory-metrics{margin-block-start:var(--personal-inner-gap)}

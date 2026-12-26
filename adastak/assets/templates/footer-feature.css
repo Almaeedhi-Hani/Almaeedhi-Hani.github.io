@@ -1,0 +1,116 @@
+/* Underground miniature scene: clarity at phone scale, zero layout footprint.
+   Scenes are independent, enabling later rotation without coupling to gestures. */
+.feature-stage{position:relative;width:min(100%,620px);height:100%;isolation:isolate;overflow:hidden;--feature-ink:var(--text,#25262b);--feature-bg:var(--surface,#f8f6f1)}
+.feature-floor{position:absolute;bottom:0;height:15px;inset-inline:0;background:linear-gradient(180deg,color-mix(in srgb,var(--pull-tint) 17%,transparent),transparent);border-top:1px solid color-mix(in srgb,var(--pull-tint) 23%,transparent)}
+.feature-actor{position:absolute;bottom:5px;width:128px;height:128px;transform:translateX(-50%);pointer-events:none}
+.feature-actor:after{content:"";position:absolute;bottom:0;left:22%;right:22%;height:6px;background:#15131a;opacity:.13;border-radius:50%;filter:blur(2px);z-index:-1}
+.feature-sprite{width:100%;height:100%;background-image:url("/adastak/assets/templates/art/event-delivery-atlas.webp?v=113");background-repeat:no-repeat;background-size:400% 300%;background-position:0% 0%}
+.feature-other{left:65%;opacity:0;width:136px;height:136px;z-index:1}
+.feature-other .feature-sprite{background-image:url("/adastak/assets/templates/art/event-groom-beige-atlas.webp?v=120");background-position:0% 100%}
+.feature-group{left:67%;opacity:0;width:151px;height:151px;z-index:1}
+.feature-group .feature-sprite{background-position:0% 100%}
+.feature-guest{left:35%;z-index:2}
+.feature-guest .feature-sprite{background-image:url("/adastak/assets/templates/art/event-delivery-blue-atlas.webp?v=120");background-position:0% 0%;transform:scaleX(-1)}
+.feature-photographer{left:13%;z-index:3}
+.feature-photographer .feature-sprite{background-position:0% 50%}
+.feature-interruption{left:43%;opacity:0;width:156px;height:156px;z-index:4}
+.feature-interruption .feature-sprite{background-image:url("/adastak/assets/templates/art/event-delivery-blue-atlas.webp?v=120");background-position:100% 50%}
+.feature-qr-stand{position:absolute;z-index:1;left:92%;bottom:8px;transform:translateX(-50%);width:45px;height:87px;display:flex;flex-direction:column;align-items:center}
+.feature-qr-sign{width:100%;background:#fffdf8;border:1px solid #c2b8a8;border-radius:6px;box-shadow:0 3px 9px #0002;text-align:center;padding:4px;color:#23232a;box-sizing:border-box;display:flex;align-items:center;flex-direction:column}
+.feature-qr-sign span{font-size:8px;font-weight:650;line-height:1.15;white-space:nowrap}
+.feature-qr-sign svg{width:30px;height:30px}
+.feature-qr-sign b{font-size:9px;line-height:1}
+.feature-qr-stand>i{width:4px;flex:1;min-height:12px;background:#a29583;position:relative}
+.feature-qr-stand>i:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:20px;height:4px;border-radius:4px;background:#a29583}
+.feature-caption{position:absolute;z-index:7;top:4px;left:50%;transform:translateX(-50%);white-space:nowrap;display:grid;justify-items:center;pointer-events:none}
+.feature-caption span{grid-area:1/1;opacity:0;color:var(--feature-ink);font-size:13px;font-weight:650;line-height:1.4;background:color-mix(in srgb,var(--feature-bg) 87%,transparent);padding:4px 10px;border-radius:20px;box-shadow:0 2px 9px #0000000d;border:1px solid color-mix(in srgb,var(--feature-ink) 12%,transparent)}
+.feature-caption b,.feature-result-head b{color:#258152}
+.feature-flash{position:absolute;z-index:5;width:44px;height:44px;left:29%;top:31%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;background:radial-gradient(circle,#fff8d9 0%,#fff8d988 25%,transparent 73%);border-radius:50%}
+.feature-result{position:absolute;z-index:6;bottom:8px;left:8%;width:75px;background:var(--feature-bg);color:var(--feature-ink);border:1px solid color-mix(in srgb,var(--feature-ink) 16%,transparent);border-radius:10px;padding:5px;box-shadow:0 5px 10px #0002;opacity:0;transform:scale(.8);box-sizing:border-box}
+.feature-result-head{font-size:10px;font-weight:700;line-height:1.2;text-align:center;margin-bottom:5px}
+.feature-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.feature-result-grid i{aspect-ratio:1;border-radius:4px;background-color:color-mix(in srgb,var(--pull-tint) 14%,var(--feature-bg));background-image:url("/adastak/assets/templates/art/event-delivery-blue-atlas.webp?v=120");background-size:400% 300%;background-position:0 0}
+.feature-result-grid i:nth-child(2){background-position:33.333% 0}
+.feature-result-grid i:nth-child(3){background-position:66.667% 0}
+.feature-result-grid i:nth-child(4){background-position:100% 100%}
+[data-pull-state] .feature-photographer{animation:feature-photographer-path 16s linear infinite}
+[data-pull-state] .feature-photographer .feature-sprite{animation:feature-photographer-poses 16s steps(1,end) infinite}
+[data-pull-state] .feature-guest{animation:feature-guest-path 16s linear infinite}
+[data-pull-state] .feature-guest .feature-sprite{animation:feature-guest-poses 16s steps(1,end) infinite}
+[data-pull-state] .feature-other{animation:feature-other-appear 16s steps(1,end) infinite}
+[data-pull-state] .feature-group{animation:feature-group-appear 16s steps(1,end) infinite}
+[data-pull-state] .feature-interruption{animation:feature-interrupt 16s steps(1,end) infinite}
+[data-pull-state] .feature-flash{animation:feature-flashes 16s linear infinite}
+[data-pull-state] .feature-result{animation:feature-result-appear 16s ease-in-out infinite}
+[data-pull-state] .feature-caption span:nth-child(1){animation:caption-one 16s steps(1,end) infinite}
+[data-pull-state] .feature-caption span:nth-child(2){animation:caption-two 16s steps(1,end) infinite}
+[data-pull-state] .feature-caption span:nth-child(3){animation:caption-three 16s steps(1,end) infinite}
+[data-pull-state] .feature-caption span:nth-child(4){animation:caption-four 16s steps(1,end) infinite}
+[data-pull-state] .feature-caption span:nth-child(5){animation:caption-five 16s steps(1,end) infinite}
+[data-pull-state] .feature-caption span:nth-child(6){animation:caption-six 16s steps(1,end) infinite}
+[data-pull-state] .feature-caption span:nth-child(7){animation:caption-seven 16s steps(1,end) infinite}
+@keyframes feature-photographer-path{
+ 0%,11%{left:13%;opacity:1}22%,32%{left:43%;opacity:1}39%,48%{left:47%;opacity:1}49%,61%{left:47%;opacity:0}62%,100%{left:45%;opacity:1}
+}
+@keyframes feature-photographer-poses{
+ 0%{background-position:0% 50%;background-image:url("/adastak/assets/templates/art/event-delivery-atlas.webp?v=113")}
+ 12%{background-position:0% 0%;background-image:url("/adastak/assets/templates/art/event-comedy-atlas.webp?v=109")}
+ 15%{background-position:33.333% 0%}
+ 18%{background-position:66.667% 0%}
+ 21%{background-position:100% 0%}
+ 22%{background-position:66.667% 50%;background-image:url("/adastak/assets/templates/art/event-delivery-atlas.webp?v=113")}
+ 32%{background-position:0% 50%}
+ 38%{background-position:33.333% 50%}
+ 41%{background-position:0% 50%}
+ 62%,100%{background-position:0% 50%}
+}
+@keyframes feature-guest-path{0%,12%{left:34%;opacity:1}22%,37%{left:27%;opacity:1}48%{left:38%;opacity:1}49%,61%{left:38%;opacity:0}62%{left:40%;opacity:1}73%,100%{left:80%;opacity:1}}
+@keyframes feature-guest-poses{
+ 0%{background-position:0 0;transform:scaleX(-1)}
+ 11%{background-position:33.333% 0;transform:scaleX(1)}
+ 21%,48%{background-position:66.667% 0}
+ 62%,70%{background-position:100% 0}
+ 73%{background-position:33.333% 100%}
+ 79%{background-position:66.667% 100%}
+ 87%,100%{background-position:100% 100%}
+}
+@keyframes feature-other-appear{0%,11%,37%,100%{opacity:0}12%,36%{opacity:1}}
+@keyframes feature-group-appear{0%,36%{opacity:0}37%,100%{opacity:1}}
+@keyframes feature-interrupt{0%,48%,62%,100%{opacity:0}49%,61%{opacity:1}}
+@keyframes feature-flashes{
+ 0%,5%,9%,33%,37%,44%,48%,71%,75%,80%,84%,100%{opacity:0;left:29%}
+ 7%{opacity:.8;left:27%}
+ 35%,46%{opacity:.85;left:58%}
+ 73%,82%{opacity:.75;left:80%}
+}
+@keyframes feature-result-appear{0%,85%{opacity:0;transform:scale(.8)}89%,100%{opacity:1;transform:scale(1)}}
+@keyframes caption-one{0%,10%{opacity:1}11%,100%{opacity:0}}
+@keyframes caption-two{0%,10%,22%,100%{opacity:0}11%,21%{opacity:1}}
+@keyframes caption-three{0%,21%,36%,100%{opacity:0}22%,35%{opacity:1}}
+@keyframes caption-four{0%,44%,49%,100%{opacity:0}45%,48%{opacity:1}}
+@keyframes caption-five{0%,48%,62%,100%{opacity:0}49%,61%{opacity:1}}
+@keyframes caption-six{0%,69%,87%,100%{opacity:0}70%,86%{opacity:1}}
+@keyframes caption-seven{0%,86%{opacity:0}87%,100%{opacity:1}}
+@media(max-width:767px){
+ .feature-actor{width:111px;height:111px}
+ .feature-other{width:120px;height:120px}
+ .feature-group{width:128px;height:128px}
+ .feature-interruption{width:142px;height:142px}
+ .feature-caption span{font-size:12px}
+ .feature-qr-stand{width:39px;left:94%;height:78px}
+ .feature-qr-sign svg{width:26px;height:26px}
+ .feature-result{width:66px;left:4%}
+}
+@media(max-width:370px){
+ .feature-actor{width:98px;height:98px}
+ .feature-group{width:116px;height:116px}
+ .feature-interruption{width:124px;height:124px}
+ .feature-qr-stand{width:32px;left:94%}
+ .feature-qr-sign span{font-size:7px}
+ .feature-qr-sign svg{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-pull-state] .feature-stage *{animation:none!important}
+ .feature-photographer{left:22%}.feature-guest{left:72%}.feature-guest .feature-sprite{background-position:66.667% 100%;transform:none}
+ .feature-caption span:last-child{opacity:1}.feature-result{opacity:1;transform:none}
+}

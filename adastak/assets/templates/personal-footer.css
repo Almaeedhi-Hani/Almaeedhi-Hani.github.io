@@ -1,0 +1,224 @@
+/* The signature is intentionally larger than the content width, like an editorial wordmark. */
+.personal-signature-footer{
+  color:var(--text);
+  border-top:1px solid var(--border);
+  padding:clamp(64px,9vw,128px) 0 0;
+  background:var(--bg);
+}
+.personal-signature-credit{
+  text-align:center;
+  color:var(--dim);
+  font-size:14px;
+  padding:0 16px clamp(28px,4vw,44px);
+}
+.personal-signature-frame{
+  width:calc(100% - clamp(16px,3vw,48px));
+  margin-inline:auto;
+  text-align:center;
+  min-width:0;
+  overflow:visible;
+}
+.personal-signature-name{
+  display:inline-block;
+  /* Hero pattern opacity is .095; the footer signature is slightly softer. */
+  color:var(--text);
+  opacity:.08;
+  font-family:var(--type-family,system-ui,sans-serif);
+  font-weight:700;
+  font-size:clamp(28px,12vw,190px);
+  line-height:1.32;
+  letter-spacing:normal;
+  white-space:nowrap;
+  overflow-wrap:anywhere;
+  vertical-align:middle;
+  padding-block:.04em .19em;
+  -webkit-text-stroke:.008em currentColor;
+}
+.personal-signature-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:12px 22px;
+  margin-inline:auto;
+  padding:clamp(20px,3vw,36px) 16px clamp(22px,4vw,48px);
+  text-align:center;
+  font-size:14px;
+  color:var(--dim);
+}
+.personal-signature-meta .adastak-copyright{font-size:13px}
+@media(max-width:480px){
+  .personal-signature-footer{padding-top:64px}
+  .personal-signature-meta{flex-direction:column;gap:8px}
+}
+
+/* English editorial signature for the approved Sara reference. The font is
+   free under SIL OFL rather than copying the proprietary reference font. */
+@font-face{
+  font-family:"Archivo Black";
+  src:url("/adastak/assets/fonts/archivo-black/archivo-black-latin.woff2") format("woff2");
+  font-style:normal;font-weight:400;font-display:swap;
+}
+.personal-signature-latin{
+  padding-top:clamp(88px,10vw,144px);
+}
+.personal-signature-latin .personal-signature-frame{
+  width:100%;
+  position:relative;
+  overflow-x:clip;
+  overflow-y:visible;
+  height:calc(122vw * 297 / 1768);
+  max-width:100%;
+}
+.personal-signature-latin .personal-signature-name{
+  font-family:"Archivo Black","Arial Black",Arial,sans-serif;
+  font-weight:400;
+  letter-spacing:-.035em;
+  word-spacing:-.04em;
+  line-height:.83;
+  padding:0;
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) scaleX(var(--signature-scale,1));
+  transform-origin:center;
+  white-space:nowrap;
+  -webkit-text-stroke:.014em currentColor;
+  direction:ltr;
+}
+.personal-signature-latin .personal-signature-meta{
+  padding-top:clamp(28px,4vw,56px);
+}
+
+@media(max-width:767px){
+  /* Reference spacing measured from the owner's mobile screenshot:
+     equal above and below the credit, half that distance after the wordmark. */
+  .personal-signature-footer{
+    --signature-mobile-gap:clamp(48px,15.45vw,90px);
+    padding-top:var(--signature-mobile-gap);
+  }
+  .personal-signature-credit{
+    line-height:1.55;
+    padding-bottom:var(--signature-mobile-gap);
+  }
+  .personal-signature-meta,.personal-signature-latin .personal-signature-meta{
+    padding-top:calc(var(--signature-mobile-gap) / 2);
+    padding-bottom:calc(var(--signature-mobile-gap) / 2);
+  }
+  .personal-signature-latin .personal-signature-frame{
+    height:calc(210vw * 297 / 1768);
+  }
+}
+
+/* Shared footer reveal: the main canvas slides over a stationary footer. Native scrolling
+   preserves the existing booking fields and the exact signature spacing. */
+[data-footer-reveal="enabled"]{
+  isolation:isolate;
+}
+[data-footer-reveal="enabled"] .personal-reveal-cover{
+  position:relative;
+  z-index:2;
+  background:var(--bg);
+  border-radius:0 0 48px 48px;
+  box-shadow:0 12px 32px #00000012;
+}
+[data-footer-reveal="enabled"]>:is(.personal-signature-footer,.site-reveal-footer){
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  border-top:0;
+}
+@media(max-width:767px){
+  [data-footer-reveal="enabled"] .personal-reveal-cover{
+    border-radius:0 0 32px 32px;
+  }
+  .adastak-header:has(+ .personal-reveal-cover main .personal-site-flow) .adastak-wordmark{
+    font-size:18px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  [data-footer-reveal="enabled"]>:is(.personal-signature-footer,.site-reveal-footer){position:relative}
+}
+
+/* Preserve each page's native footer content and theme. */
+[data-footer-reveal="enabled"]>.site-reveal-footer{background:var(--surface-soft,var(--surface,#f6f3ec));}
+[data-footer-reveal="enabled"]:not([data-personal-template="editorial"])>.personal-signature-footer{background:var(--surface-soft,var(--surface));}
+.event-site[data-footer-reveal="enabled"]>.site-reveal-footer{position:sticky;bottom:0;z-index:1;}
+@media(prefers-reduced-motion:reduce){
+ .event-site[data-footer-reveal="enabled"]>.site-reveal-footer{position:relative;}
+}
+
+/* A classic photographer page ends with the colored story. Let its final
+   gradient reach the rounded curtain edge, with no uncolored padding strip.
+   Keep all preceding sections and the sticky story's scroll travel intact. */
+[data-footer-reveal="enabled"][data-personal-template="classic"]>.personal-reveal-cover{
+  container-type:inline-size;
+}
+[data-footer-reveal="enabled"][data-personal-template="classic"]>.personal-reveal-cover>main{
+  padding-bottom:0!important;
+}
+[data-footer-reveal="enabled"][data-personal-template="classic"] .personal-site-flow>#photoStory:last-child{
+  width:100cqw;
+  margin-inline:calc((100% - 100cqw)/2);
+  margin-bottom:0!important;
+}
+[data-footer-reveal="enabled"][data-personal-template="classic"] .personal-site-flow>#photoStory:last-child #photoStoryStage{
+  border-radius:0 0 48px 48px;
+}
+@media(max-width:767px){
+  /* Paint the story 46px farther into the stationary footer, without altering
+     footer height, signature spacing, sticky stage height or scroll travel.
+     A zero-blur offset shadow inherits the stage's live gradient end tone;
+     its bottom corners become the rounded curtain edge. The original bottom
+     corners are backed by the solid extension, leaving no contrasting seam. */
+  [data-footer-reveal="enabled"][data-personal-template="classic"]>.personal-reveal-cover{
+    box-shadow:none;
+  }
+  [data-footer-reveal="enabled"][data-personal-template="classic"] .personal-site-flow>#photoStory:last-child #photoStoryStage{
+    border-radius:0 0 32px 32px;
+    box-shadow:0 46px 0 var(--story-paint-bottom,#efbc61);
+  }
+}
+
+/* Small monochrome brand marks, under the colored curtain, without enlarging
+   the personal signature's overall height. Preview only on the Sara sample. */
+.personal-social-row{display:none}
+[data-personal-template="classic"] .personal-signature-credit:has(.personal-social-row){position:relative}
+[data-personal-template="classic"] .personal-social-row{
+  display:flex;align-items:center;justify-content:center;gap:13px;
+  position:absolute;left:0;right:0;top:-44px;height:32px;
+  color:var(--text);opacity:.78;
+}
+.personal-social-icon{
+  display:inline-grid;place-items:center;width:30px;height:30px;
+  border:1px solid color-mix(in srgb,currentColor 13%,transparent);
+  border-radius:50%;
+}
+.personal-social-icon svg{display:block;width:16px;height:16px}
+@media(max-width:767px){
+  [data-personal-template="classic"] .personal-signature-credit:has(.personal-social-row){
+    padding-bottom:calc(var(--signature-mobile-gap) - 40px);
+  }
+  [data-personal-template="classic"] .personal-social-row{
+    position:static;height:28px;margin-bottom:12px;gap:11px;
+  }
+  .personal-social-icon{width:28px;height:28px}
+}
+
+/* Distinct, recognizable social colors, still compact and balanced. */
+[data-personal-template="classic"] .personal-social-row{opacity:1}
+.personal-social-icon{border-color:#0000000d}
+.personal-social-icon.social-instagram{background:linear-gradient(140deg,#8050ca 12%,#d72e83 52%,#ed8f35 92%);color:#fff}
+.personal-social-icon.social-snapchat{background:#ffeb35;color:#1e1b21}
+.personal-social-icon.social-tiktok{background:#232229;color:#fff}
+.personal-social-icon.social-tiktok svg{filter:drop-shadow(-.65px 0 #25f4ee) drop-shadow(.65px .65px #fe2c55)}
+.personal-social-icon.social-youtube{background:#e62129;color:white}
+
+/* Real photographers can use identical links in the profile card and footer. */
+.profile-social-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.profile-summary-card .profile-contact-float:has(.profile-social-row){justify-content:space-between;align-items:center}
+.profile-summary-card .profile-contact-float>.profile-social-row{margin-inline-end:auto}
+.profile-social-row .personal-social-icon{flex:0 0 auto;margin:0}
+[data-personal-template="editorial"] .personal-social-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}
+.personal-social-icon:is(a):focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px}
+@media(max-width:400px){.profile-social-row{gap:7px}.profile-social-row .personal-social-icon{width:26px;height:26px}}

@@ -1,0 +1,34 @@
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/adastak/assets/fonts/ibm-plex-sans-arabic/font-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/adastak/assets/fonts/ibm-plex-sans-arabic/font-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/adastak/assets/fonts/ibm-plex-sans-arabic/font-2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/adastak/assets/fonts/ibm-plex-sans-arabic/font-3.ttf) format('truetype');
+}
+
+:root{--bg:#f4f1eb;--surface:#fffdf8;--text:#24252a;--dim:#6d6a65;--accent:#3978bb;--border:#e3ddd3;--warm:#eee7da;color-scheme:light}
+:root[data-theme=dark]{--bg:#1d1d23;--surface:#292930;--text:#f4f2ee;--dim:#b7b4b0;--accent:#9dbfea;--border:#44444d;--warm:#353239;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px);padding:14px clamp(16px,4vw,48px);border-bottom:1px solid var(--border)}.brand{font-size:20px;color:var(--text);font-weight:700;text-decoration:none}.mark{font-size:21px;color:var(--accent)}.lab-mark{font-size:14px;color:var(--dim);font-weight:500}.theme{border:1px solid var(--border);border-radius:50%;width:39px;height:39px;background:var(--surface);color:var(--text);font-size:22px}main{max-width:980px;margin:auto;padding:42px 20px 64px}.intro{max-width:750px;margin-bottom:32px}.eyebrow{font-size:13px;letter-spacing:.02em;color:var(--accent);font-weight:600}.intro h1{font-size:clamp(42px,8vw,76px);line-height:1.15;margin:6px 0 18px;letter-spacing:-1.8px}.intro p{font-size:18px;line-height:1.6;color:var(--dim);margin:0}.player{border:1px solid var(--border);background:var(--surface);border-radius:28px;padding:22px;box-shadow:0 18px 50px #17171b0a}.scene-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.scene-heading h2{font-size:clamp(23px,4vw,32px);margin:3px 0 0;line-height:1.35}.duration{background:var(--warm);border-radius:99px;padding:7px 13px;color:var(--dim);font-size:13px;white-space:nowrap}.screen{position:relative;border-radius:20px;overflow:hidden;background:var(--warm);aspect-ratio:620/240;box-shadow:inset 0 0 0 1px var(--border)}canvas{width:100%;height:100%;display:block}.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);background:var(--surface);font-size:14px}.controls{display:flex;align-items:center;gap:10px;margin:16px 0;direction:rtl}.controls button{background:var(--warm);border:0;border-radius:999px;color:var(--text);padding:9px 15px;font-size:14px;min-height:42px;white-space:nowrap}.controls input{flex:1;min-width:40px;accent-color:var(--accent);direction:ltr}.time{font-size:13px;color:var(--dim);min-width:27px;direction:ltr}.description{font-size:16px;line-height:1.65;color:var(--dim);margin:8px 0 18px}.pick{width:100%;border:1px solid var(--accent);color:var(--accent);background:transparent;padding:12px;border-radius:15px;font-weight:600;font-size:16px}.pick[aria-pressed=true]{background:var(--accent);color:var(--bg)}.collection,.selection{margin-top:38px}.collection h2,.selection h2{font-size:24px;margin:0 0 15px}.scene-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.scene-choice{text-align:right;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:17px;padding:16px;min-height:78px;display:flex;align-items:center;gap:12px}.scene-choice[aria-current=true]{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}.scene-index{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;flex:0 0 auto;background:var(--warm);font-size:15px;font-weight:700;color:var(--accent)}.scene-choice b{font-size:16px;display:block}.scene-choice small{color:var(--dim);display:block;font-size:12px;margin-top:3px}.scene-choice .fav{margin-inline-start:auto;color:var(--accent);font-size:21px}.selection p{color:var(--dim);line-height:1.7}.note{font-size:12px;color:var(--dim);text-align:center;margin:38px 0 0;line-height:1.8}
+@media(max-width:540px){main{padding:26px 14px 48px}.player{padding:14px;border-radius:22px}.intro{margin-bottom:24px}.intro p{font-size:16px}.screen{border-radius:14px;aspect-ratio:620/240}.scene-list{grid-template-columns:1fr;gap:9px}.scene-choice{min-height:64px;padding:12px}.controls{gap:7px}.controls button{padding:8px 11px;font-size:13px}.collection,.selection{margin-top:30px}.duration{padding:5px 9px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
